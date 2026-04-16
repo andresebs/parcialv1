@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Gestión Universitaria</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <h1 class="logo">Universidad - Gestión de Tesis</h1>
+      <ul class="nav-links">
+        <li><a href="#" data-tab="profesores" class="tab-link active">Profesores</a></li>
+        <li><a href="#" data-tab="tesis" class="tab-link">Tesis</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div id="profesores-tab" class="tab-content active">
+      <div class="tab-header">
+        <h2>Gestión de Profesores</h2>
+      </div>
+
+      <div class="form-section">
+        <h3>Registrar Nuevo Profesor</h3>
+        <form id="profesorForm" class="form-grid">
+          <div class="form-group">
+            <label for="prof_id">ID Profesor:</label>
+            <input type="number" id="prof_id" name="prof_id" required>
+          </div>
+          <div class="form-group">
+            <label for="prof_nombres">Nombres:</label>
+            <input type="text" id="prof_nombres" name="prof_nombres" required>
+          </div>
+          <div class="form-group">
+            <label for="prof_apellidos">Apellidos:</label>
+            <input type="text" id="prof_apellidos" name="prof_apellidos" required>
+          </div>
+          <div class="form-group">
+            <label for="prof_correo">Correo:</label>
+            <input type="email" id="prof_correo" name="prof_correo">
+          </div>
+          <div class="form-group">
+            <label for="prof_estado">Estado:</label>
+            <select id="prof_estado" name="prof_estado" required>
+              <option value="">Seleccionar...</option>
+              <option value="1">Activo</option>
+              <option value="2">Inactivo</option>
+              <option value="3">Licencia</option>
+              <option value="4">Jubilado</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Registrar Profesor</button>
+        </form>
+        <div id="profesorFormMessage" class="message"></div>
+      </div>
+
+      <div class="list-section">
+        <h3>Listado de Profesores</h3>
+        <button id="loadProfesoresBtn" class="btn btn-secondary">Cargar Profesores</button>
+        <div id="profesoresList" class="list-container"></div>
+      </div>
+    </div>
+
+    <div id="tesis-tab" class="tab-content">
+      <div class="tab-header">
+        <h2>Gestión de Tesis</h2>
+      </div>
+
+      <div class="form-section">
+        <h3>Registrar Nueva Tesis</h3>
+        <form id="tesisForm" class="form-grid">
+          <div class="form-group">
+            <label for="tesis_titulo">Título de la Tesis:</label>
+            <input type="text" id="tesis_titulo" name="tesis_titulo" required>
+          </div>
+          <div class="form-group">
+            <label for="tesis_tutor">Tutor Principal ID:</label>
+            <input type="number" id="tesis_tutor" name="tesis_tutor" required>
+          </div>
+          <div class="form-group">
+            <label for="tesis_cotutor">Cotutor ID (Opcional):</label>
+            <input type="number" id="tesis_cotutor" name="tesis_cotutor">
+          </div>
+          <div class="form-group">
+            <label for="tesis_archivo">URL del Archivo:</label>
+            <input type="text" id="tesis_archivo" name="tesis_archivo" placeholder="/files/tesis_001.pdf">
+          </div>
+          <div class="form-group">
+            <label for="tesis_autores">Autores (separados por coma):</label>
+            <input type="text" id="tesis_autores" name="tesis_autores" placeholder="Autor 1, Autor 2">
+          </div>
+          <div class="form-group full-width">
+            <button type="submit" class="btn btn-primary">Registrar Tesis</button>
+          </div>
+        </form>
+        <div id="tesisFormMessage" class="message"></div>
+      </div>
+
+      <div class="list-section">
+        <h3>Listado de Tesis</h3>
+        <button id="loadTesisBtn" class="btn btn-secondary">Cargar Tesis</button>
+        <div id="tesisList" class="list-container"></div>
+      </div>
+
+      <div class="list-section">
+        <h3>Consultar Estado de Tesis</h3>
+        <div class="form-group inline">
+          <label for="tesis_id_consulta">ID de Tesis:</label>
+          <input type="number" id="tesis_id_consulta" name="tesis_id_consulta">
+          <button id="consultarEstadoBtn" class="btn btn-secondary">Consultar Estado</button>
+        </div>
+        <div id="estadoTesisContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+
+</html>
